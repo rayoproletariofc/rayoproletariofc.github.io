@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rayo Proletário FC</title>
+<meta name="description" content="Agenda de jogos, datas livres para amistoso, artilharia, história e ações sociais do Rayo Proletário FC.">
+<meta name="theme-color" content="#d3201b">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: orgulho de várzea — direto, coletivo, feito pelo bairro
+   IDEA: o cartaz da rodada colado no muro do campo + a tabela de jogos do time
+   PICTURE: faixa vermelha com o raio; o próximo jogo em números enormes; o calendário logo abaixo
+   COLOUR and TYPE: vermelho de camisa, preto e branco; azul só para ações sociais. Anton + Archivo
+   LAYOUT: cabeçalho vermelho, abas pretas fixas, próximo jogo em faixa, calendário + painel do dia */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111012);--paper:light-dark(#f3f1ed,#1b191b);--ink:light-dark(#141213,#f3efe9);--muted:light-dark(#5f5a56,#ada59e);--line:light-dark(#e3ded7,#2f2b2d);--red:#d3201b;--red2:light-dark(#b8160f,#ff5a4e);--blue:light-dark(#2453c4,#7b9bff);--blk:#141213}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0}
+.d{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+html{scroll-padding-top:72px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.muted{color:var(--muted)}[hidden]{display:none!important}
+.top{background:var(--red);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px max(5vw,16px);position:relative;overflow:hidden}
+.top .bg{position:absolute;right:-30px;top:-40px;height:220px;opacity:.16;pointer-events:none}
+.brand{display:flex;align-items:center;gap:14px;position:relative}
+.brand svg{width:52px;height:52px;flex:none}
+.name{font-size:clamp(28px,5vw,48px);display:block}
+.brand small{display:block;font-size:15px;opacity:.92}
+.top .btn{position:relative;flex:none}
+.tabs{display:flex;background:var(--blk);padding:0 max(5vw,16px);position:sticky;top:0;z-index:5}
+.tabs a{color:#fff;text-decoration:none;font-weight:700;padding:13px 14px 11px;border-bottom:4px solid transparent;min-height:48px;display:flex;align-items:center;white-space:nowrap}
+.tabs a[aria-current=page]{border-color:var(--red)}
+.tabs a:hover{background:#ffffff14}
+.ebar{display:none;background:var(--blue);color:#fff;padding:10px max(5vw,16px);font-weight:500}
+.editing .ebar{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;border:2px solid var(--red);text-decoration:none;cursor:pointer;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.top .btn.ghost{color:#fff;border-color:#fff}
+.btn.blk{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.edit-only{display:none!important}.editing .edit-only{display:inline-flex!important}
+.next{background:var(--paper);border-bottom:1px solid var(--line)}
+.next .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:center}
+.nx-date b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(92px,14vw,168px);line-height:.85;color:var(--red2);display:block}
+.nx-date span{display:block;font-weight:800;font-size:17px;margin-top:8px}
+.nx-date span+span{font-weight:500;margin-top:0;color:var(--muted)}
+.lbl{margin:0;font-weight:800;color:var(--red2);font-size:15px}
+.nx-info h2{font-size:clamp(30px,4.6vw,54px);margin:6px 0 10px;text-wrap:balance}
+.nx-info h2 span{color:var(--red2)}
+.nx-info p{margin:0}
+.calw{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.cal-head h2{font-size:clamp(26px,3.4vw,38px)}
+.cal-head button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:none;font-size:22px;cursor:pointer;line-height:1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-bottom:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow span{font-size:13px;font-weight:700;color:var(--muted);padding:0 4px 4px}
+.day{min-height:94px;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px;text-align:left;display:flex;flex-direction:column;gap:4px;cursor:pointer}
+.day:hover{background:var(--paper)}
+.day.blank{border:0;background:none;cursor:default}
+.day .n{font-weight:800;font-size:15px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%}
+.day.today .n{background:var(--red);color:#fff}
+.day.free{border:2px dashed var(--red2)}
+.day.sel{outline:3px solid var(--ink);outline-offset:-2px}
+.marks{display:flex;flex-direction:column;gap:3px}
+.marks i{font-style:normal;font-size:11px;font-weight:700;line-height:1.25;padding:2px 5px;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-jogo{background:var(--red);color:#fff}
+.t-livre{background:transparent;color:var(--red2);box-shadow:inset 0 0 0 1px var(--red2)}
+.t-treino{background:var(--ink);color:var(--bg)}
+.t-social{background:var(--blue);color:#fff}
+.t-evento{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--muted)}
+.panel{background:var(--paper);border-radius:10px;padding:18px 18px 8px}
+.panel h3{font-size:22px;margin-bottom:6px}
+.panel h3::first-letter{text-transform:uppercase}
+.panel .btn{margin:6px 0 12px}
+.item{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;padding:14px 0;border:0;border-top:1px solid var(--line);width:100%;text-align:left;background:none}
+button.item{cursor:pointer;border-radius:4px}
+button.item:hover{background:var(--bg);outline:2px dashed var(--blue)}
+.when b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;line-height:1;display:block}
+.when span{font-size:13px;font-weight:700;color:var(--muted)}
+.what{display:flex;flex-direction:column;gap:2px}
+.chip{font-size:13px;font-weight:800;color:var(--muted)}
+.item[data-t=jogo] .chip,.item[data-t=livre] .chip{color:var(--red2)}
+.item[data-t=social] .chip{color:var(--blue)}
+.what strong{font-size:17px;line-height:1.3}
+.what small{font-size:14px;color:var(--muted)}
+.sc{font-style:normal;background:var(--ink);color:var(--bg);padding:1px 8px;border-radius:4px;margin-left:6px;white-space:nowrap}
+.res{font-style:normal;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px;margin-left:6px;color:#fff;background:var(--muted)}
+.res.v{background:#1f7a3a}.res.d{background:var(--red)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.sec-h h2{font-size:clamp(26px,3.2vw,36px)}
+.rec{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.rec div{background:var(--paper);border-radius:8px;padding:10px 8px;text-align:center}
+.rec b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;line-height:1;display:block}
+.rec span{font-size:13px;color:var(--muted)}
+.hero{font-size:clamp(34px,5.4vw,56px);margin-bottom:10px;text-wrap:balance}
+.lead{font-size:17px;max-width:62ch;margin:0 0 22px;color:var(--muted)}
+.frees{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:30px}
+.free-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;text-align:left;border:2px dashed var(--red2);border-radius:10px;padding:12px 14px;background:var(--bg);cursor:pointer}
+.free-card b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:44px;line-height:1;color:var(--red2)}
+.free-card span{font-weight:700;line-height:1.25}
+.free-card small{grid-column:1/-1;color:var(--muted);font-size:13px}
+.free-card.on{background:var(--red);border-style:solid;border-color:var(--red);color:#fff}
+.free-card.on b,.free-card.on small{color:#fff}
+.req{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.fl{display:block;margin-bottom:12px;font-weight:700;font-size:14px}
+.fl input,.fl select,.fl textarea{display:block;width:100%;margin-top:5px;min-height:44px;font-size:16px;font-weight:400;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+.fl textarea{min-height:90px;resize:vertical}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.msg{background:var(--paper);border-radius:10px;padding:18px;position:sticky;top:64px}
+.msg pre{white-space:pre-wrap;font:16px/1.55 Archivo,system-ui,sans-serif;margin:8px 0 16px;background:var(--bg);border-radius:8px;padding:14px;border:1px solid var(--line)}
+.msg .acts{display:flex;flex-wrap:wrap;gap:8px}
+.tl{list-style:none;margin:0;padding:0;max-width:880px}
+.tl li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:22px 0;border-top:2px solid var(--ink)}
+.tl .yr{font-family:Anton,Impact,sans-serif;font-size:46px;line-height:1;color:var(--red2)}
+.tl h3{font-size:21px;margin-bottom:4px}
+.tl p{margin:0;max-width:65ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg);text-align:left;display:flex;flex-direction:column;gap:6px;width:100%}
+button.card{cursor:pointer}button.card:hover,button.tli:hover{outline:2px dashed var(--blue)}
+.card h3{font-size:19px;line-height:1.25}
+.card p{margin:0;white-space:pre-line}
+.card .dt{font-weight:800;color:var(--blue);font-size:14px}
+.card.done .dt{color:var(--muted)}
+.card.team{background:var(--blk);color:#fff;border-color:var(--blk)}
+.card.team dl{margin:4px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px}
+.card.team dt{color:#ffffffaa;font-size:14px}.card.team dd{margin:0;font-weight:700}
+.tli{all:unset;display:contents;cursor:pointer}
+.sub{font-size:22px;margin:30px 0 12px}
+.sample{font-size:13px;color:var(--muted);margin:0;padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
+footer{padding:28px max(5vw,16px);background:var(--blk);color:#ffffffbb;font-size:14px;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+dialog{border:0;border-radius:14px;padding:0;width:min(540px,94vw);background:var(--bg);color:var(--ink);max-height:92vh}
+dialog::backdrop{background:#0009}
+#dlgForm{padding:22px}
+#dlgForm h2{font-size:28px;margin-bottom:14px}
+#dlgForm[data-type=jogo] .only-nj,#dlgForm:not([data-type=jogo]) .only-jogo{display:none}
+.dacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.dacts .del{margin-left:auto;background:none;color:var(--red2);border-color:var(--red2)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:700;transition:.25s;z-index:20;max-width:92vw;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media(max-width:860px){.calw,.two,.req{grid-template-columns:minmax(0,1fr)}.msg{position:static}}
+@media(max-width:700px){.day{min-height:58px;padding:4px}.marks{flex-direction:row;flex-wrap:wrap}.marks i{width:9px;height:9px;padding:0;border-radius:50%}.marks i span{display:none}.day .n{width:24px;height:24px;font-size:14px}.dow span{padding:0 2px 4px;font-size:12px}}
+@media(max-width:600px){.top{padding:16px}.brand svg{width:40px;height:40px}.brand small{font-size:13px}.rec{grid-template-columns:repeat(3,minmax(0,1fr))}.tl li{grid-template-columns:minmax(0,1fr);gap:4px}.frow{grid-template-columns:minmax(0,1fr)}.next .wrap{gap:16px}}
+.tabs button{background:none;border:0;border-bottom:4px solid transparent;color:#fff;font-weight:700;padding:13px 14px 11px;min-height:48px;white-space:nowrap;cursor:pointer;flex:none}
+.tabs button[aria-current=page]{border-color:var(--red)}
+.tabs button:hover{background:#ffffff14}
+.loading{padding:60px max(5vw,16px);text-align:center;color:var(--muted);font-weight:700}
+.err{color:var(--red2);font-weight:700;margin:4px 0 10px;min-height:1px}
+.req .btn[type=submit]{width:100%;min-height:52px;font-size:17px}
+.done{background:var(--paper);border-radius:14px;padding:clamp(20px,4vw,40px);border:3px solid var(--red)}
+.done h2{font-size:clamp(36px,6vw,60px);color:var(--red2);margin-bottom:6px}
+.done .vs{font-size:clamp(24px,3.6vw,36px);margin:10px 0}
+.done p{margin:0 0 6px;font-size:17px}
+.done .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ped{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:2px}
+.ped b{font-size:16px}.ped span{font-size:14px;color:var(--muted)}
+.adm{margin-top:34px}
+.brand svg.logo{width:56px;height:62px;flex:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.logo-load{width:64px;height:72px;margin-bottom:10px}
+.fbrand{display:flex;align-items:center;gap:10px}.logo-foot{width:26px;height:29px}
+@media(max-width:600px){.brand svg.logo{width:42px;height:47px}}
+.adm[hidden]{display:none!important}
+.years{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.years button{min-height:40px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:none;font-weight:700;cursor:pointer}
+.years button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.art .sub{margin-top:8px}
+.rank{list-style:none;margin:0;padding:0}
+.rank li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.rank em{font-style:normal;font-family:Anton,Impact,sans-serif;font-size:34px;line-height:1;color:var(--muted)}
+.rank em.p1{color:var(--red2)}
+.rank li b{font-size:19px}
+.rank li span{font-family:Anton,Impact,sans-serif;font-size:34px;line-height:1}
+.rank li small{display:block;font-size:13px;color:var(--muted);font-weight:500}
+.rank .bar{grid-column:2/4;height:6px;border-radius:3px;background:var(--line);margin-top:-4px}
+.rank .bar i{display:block;height:100%;border-radius:3px;background:var(--red)}
+/* v2: navegação, próximo jogo, resultados, marcar jogo */
+.tabs{scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs.end{-webkit-mask-image:none;mask-image:none}
+.nx-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.nx-acts .btn{min-height:40px;font-size:14px;padding:0 16px}
+.nx-tag{display:inline-block;font-size:13px;font-weight:800;background:var(--ink);color:var(--bg);padding:2px 8px;border-radius:4px;margin-left:6px;vertical-align:2px}
+.kpis{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:0 0 6px}
+.aprov b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;line-height:1;color:var(--red2)}
+.aprov span{font-size:13px;color:var(--muted);margin-left:6px}
+.form5{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--muted)}
+.form5 .res{margin:0;font-size:13px;min-width:24px;text-align:center;padding:3px 0;border-radius:4px}
+.lastg h3{font-size:20px;margin:22px 0 2px}
+.more{margin-top:10px}
+.stepn{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-size:20px;margin-right:8px;vertical-align:4px}
+.copyw{margin:-10px 0 8px}.linkb{background:none;border:0;padding:8px 0;color:var(--red2);font-weight:700;text-decoration:underline;cursor:pointer;font-size:15px;text-align:left}
+.frees{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-bottom:22px}
+.free-card{grid-template-columns:minmax(0,1fr);gap:2px;text-align:center;justify-items:center;padding:10px 6px}
+.free-card b{font-size:40px}
+.free-card span{font-size:14px;text-transform:capitalize}
+.free-card small{font-size:12px}
+.picked{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:var(--paper);border-left:5px solid var(--red);border-radius:8px;padding:12px 14px;margin-bottom:14px}
+.picked b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:36px;line-height:1;color:var(--red2)}
+.picked span{font-weight:700;line-height:1.3}.picked small{display:block;color:var(--muted);font-weight:500}
+.picked>span{flex:1 1 180px}.picked a{margin-left:auto;font-weight:700;color:var(--red2);font-size:14px;white-space:nowrap}
+footer a{color:#fff;font-weight:700}
+.fnav{display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:600px){.top{gap:10px}.name{font-size:26px}.brand small{font-size:12px;line-height:1.3}.top .btn{min-height:38px;padding:0 12px;font-size:13px}.nx-date b{font-size:84px}.nx-info h2{font-size:28px}.frees{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{font-size:32px}}
+@media(max-width:400px){.brand small{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="top">
+  <svg class="bg" viewBox="0 0 100 200" aria-hidden="true"><path d="M62 0 18 112h30L30 200l56-124H54L74 0z" fill="#000"/></svg>
+  <div class="brand">
+    <svg class="logo" viewBox="28 29 94 104" role="img" aria-label="Escudo do Rayo Proletário FC"><path d="M32 33H118V86L75 129L32 86Z" fill="#000"/><path d="M39 39H72L64 73H85L74 121L39 86Z" fill="#ff0000"/></svg>
+    <div><b class="name d" id="tName">Rayo Proletário FC</b><small id="tSub">Time de várzea</small></div>
+  </div>
+  <button class="btn ghost" id="editBtn" type="button">Área do time</button>
+</header>
+<nav class="tabs scroll" id="tabs" aria-label="Seções">
+  <button type="button" data-view="agenda">Agenda</button><button type="button" data-view="marcar">Marcar jogo</button><button type="button" data-view="artilharia">Artilharia</button><button type="button" data-view="historia">História</button><button type="button" data-view="social">Ações sociais</button><button type="button" data-view="info">Informações</button>
+</nav>
+<div class="ebar">Área do time: toque em qualquer jogo, data, história ou card para alterar. Tudo é salvo na planilha do time.</div>
+<div class="loading" id="loading"><svg class="logo-load" viewBox="28 29 94 104" role="img" aria-label=""><path d="M32 33H118V86L75 129L32 86Z" fill="#000"/><path d="M39 39H72L64 73H85L74 121L39 86Z" fill="#ff0000"/></svg><br>Carregando a agenda do Rayo…</div>
+<main id="main" hidden>
+<section id="v-agenda">
+  <div class="next band"><div class="wrap" id="nextBox"></div></div>
+  <div class="band"><div class="wrap calw">
+    <div>
+      <div class="cal-head"><button type="button" id="prev" aria-label="Mês anterior">‹</button><h2 class="d" id="mLabel"></h2><button type="button" id="nextM" aria-label="Próximo mês">›</button></div>
+      <div class="legend"><span><i class="t-jogo"></i>Jogo</span><span><i class="t-livre"></i>Data livre</span><span><i class="t-treino"></i>Treino</span><span><i class="t-social"></i>Ação social</span><span><i class="t-evento"></i>Evento</span></div>
+      <div class="grid dow"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+      <div class="grid" id="days"></div>
+    </div>
+    <aside class="panel" id="dayPanel" aria-live="polite"></aside>
+  </div></div>
+  <div class="band" style="padding-top:0"><div class="wrap two">
+    <div><div class="sec-h"><h2 class="d">Próximos compromissos</h2><button class="btn edit-only" type="button" data-add="ev:">+ Novo</button></div><div id="upList"></div></div>
+    <div><div class="sec-h"><h2 class="d">Resultados</h2></div><div class="years" id="resYears"></div><div class="rec" id="record"></div><div class="kpis" id="kpis"></div><div class="lastg" id="lastGames"></div></div>
+  </div></div>
+</section>
+<section id="v-marcar" hidden><div class="band"><div class="wrap">
+  <div id="askBox">
+    <h1 class="d hero">Bora marcar um jogo com o Rayo?</h1>
+    <p class="lead">Escolha uma das datas livres, preencha os dados do seu time e confirme. O jogo já entra na nossa agenda na hora.</p>
+    <p class="copyw"><button class="linkb" type="button" id="copyLink">Copiar o link desta página para mandar a outro time</button></p>
+    <h2 class="sub d"><span class="stepn">1</span>Escolha a data</h2>
+    <div class="years" id="freeMonths"></div>
+    <div class="frees" id="freeList"></div>
+    <div class="req" id="reqForm">
+      <form id="ask" autocomplete="on" novalidate>
+        <h2 class="sub d" style="margin-top:0"><span class="stepn">2</span>Dados do seu time</h2>
+        <div class="picked" id="picked" aria-live="polite"></div><input type="hidden" id="fDate">
+        <div class="frow"><label class="fl">Nome do seu time<input id="fTeam" maxlength="60" placeholder="Ex.: Unidos da Várzea"></label><label class="fl">Seu nome<input id="fWho" maxlength="60" autocomplete="name" placeholder="Responsável pelo time"></label></div>
+        <label class="fl">WhatsApp / telefone<input id="fPhone" type="tel" maxlength="30" autocomplete="tel" inputmode="tel" placeholder="(11) 99999-9999"></label>
+        <div class="frow"><label class="fl">Horário<input id="fTime" type="time" value="09:00"></label><label class="fl">Onde jogar<select id="fWhere"><option>No campo do Rayo</option><option>No nosso campo</option><option>A combinar</option></select></label></div>
+        <label class="fl">Recado para o Rayo (opcional)<textarea id="fObs" maxlength="300" placeholder="Categoria, quadro, aluguel do campo, arbitragem…"></textarea></label>
+        <p class="err" id="askErr" role="alert"></p>
+        <button class="btn" type="submit" id="askBtn">Confirmar jogo</button>
+      </form>
+      <div class="msg"><p class="lbl">Como funciona</p><p>O jogo é confirmado na hora e a data sai da lista de livres.</p><p>O Rayo recebe seus dados de contato para combinar os detalhes.</p><p class="muted" id="waNote"></p></div>
+    </div>
+  </div>
+  <div class="done" id="doneBox" hidden></div>
+  <div class="adm edit-block" id="admBox" hidden><div class="sec-h"><h2 class="d">Jogos marcados pelo app</h2><button class="btn ghost" type="button" id="pedRefresh">Atualizar</button></div><div id="pedList"></div></div>
+</div></div></section>
+<section id="v-artilharia" hidden><div class="band"><div class="wrap">
+  <h1 class="d hero">Artilharia</h1>
+  <p class="lead">Os 5 que mais marcaram e mais deram assistência, por temporada ou somando tudo.</p>
+  <div class="years" id="artYears"></div>
+  <div class="two art">
+    <div><h2 class="sub d">Artilheiros</h2><ol class="rank" id="topGols"></ol></div>
+    <div><h2 class="sub d">Assistências</h2><ol class="rank" id="topAss"></ol></div>
+  </div>
+  <p class="muted" id="artNote" style="font-size:14px;margin-top:22px"></p>
+</div></div></section>
+<section id="v-historia" hidden><div class="band"><div class="wrap">
+  <div class="sec-h"><h1 class="d hero">Nossa história</h1><button class="btn edit-only" type="button" data-add="hist:">+ Novo capítulo</button></div>
+  <ol class="tl" id="hist"></ol>
+</div></div></section>
+<section id="v-social" hidden><div class="band"><div class="wrap">
+  <div class="sec-h"><h1 class="d hero">Ações sociais</h1><button class="btn edit-only" type="button" data-add="soc:">+ Nova ação</button></div>
+  <p class="lead">O Rayo joga pelo bairro dentro e fora de campo. Aqui ficam as campanhas que vêm por aí e as que já fizemos.</p>
+  <h2 class="sub d">Próximas</h2><div class="cards" id="socNext"></div>
+  <h2 class="sub d">Já realizadas</h2><div class="cards" id="socDone"></div>
+</div></div></section>
+<section id="v-info" hidden><div class="band"><div class="wrap">
+  <div class="sec-h"><h1 class="d hero">Informações do time</h1><button class="btn edit-only" type="button" data-add="info:">+ Novo card</button></div>
+  <div class="cards" id="infoCards"></div>
+</div></div></section>
+</main>
+<footer><span class="fbrand"><svg class="logo-foot" viewBox="28 29 94 104" role="img" aria-label=""><path d="M32 33H118V86L75 129L32 86Z" fill="#000"/><path d="M39 39H72L64 73H85L74 121L39 86Z" fill="#ff0000"/></svg><span id="fName">Rayo Proletário FC</span></span><span class="fnav"><a href="#marcar">Marcar jogo com o Rayo</a><a id="fInsta" href="https://instagram.com/rayoproletariofc" target="_blank" rel="noopener">Instagram</a></span></footer>
+</div>
+<dialog id="dlg"><form id="dlgForm" novalidate></form></dialog>
+<div id="toast" role="status"></div>
+<script src="../config.js"></script>
+<script>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const API=String(window.RAYO_API||'').trim();
+async function run(fn,...args){
+  if(!/^https:\/\/script\.google\.com\//.test(API))throw new Error('O link do servidor ainda não foi configurado (arquivo config.js).');
+  let r;
+  try{r=fn==='getDados'?await fetch(API+'?api=dados'):await fetch(API,{method:'POST',body:JSON.stringify({fn,args})})}
+  catch(_){throw new Error('Sem conexão com o servidor. Confira a internet e tente de novo.')}
+  if(!r.ok)throw new Error('O servidor não respondeu ('+r.status+'). Tente de novo.');
+  let j;try{j=await r.json()}catch(_){throw new Error('Resposta inesperada do servidor. Confira se o App da Web está publicado para "Qualquer pessoa".')}
+  if(j.erro)throw new Error(j.erro);
+  return j.ok;
+}
+const msgOf=e=>String((e&&e.message)||e||'Algo deu errado.').replace(/^Exception:\s*/,'');
+let S=null, editing=false, PASS='', want='', sel='', formCtx=null, view='agenda';
+const TYPES={jogo:{l:'Jogo',c:'t-jogo'},livre:{l:'Data livre',c:'t-livre'},treino:{l:'Treino',c:'t-treino'},social:{l:'Ação social',c:'t-social'},evento:{l:'Evento',c:'t-evento'}};
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p2=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const today=()=>iso(new Date());
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=(s,o)=>pd(s).toLocaleDateString('pt-BR',o).replace('.','');
+const by=(a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''));
+const has=v=>v!==''&&v!=null;
+const mandoTxt=m=>m==='fora'?'Fora de casa':m==='casa'?'Em casa':'';
+sel=today(); let cur={y:new Date().getFullYear(),m:new Date().getMonth()};
+const items=()=>[...S.events.map(e=>({...e,k:'ev'})),...S.social.map(s=>({...s,type:'social',k:'soc'}))].sort(by);
+const titleOf=e=>e.type==='jogo'?`${S.team.name} × ${e.opp||'adversário a definir'}`:(e.title||TYPES[e.type]?.l||'Evento');
+function itemHTML(e){
+  const t=e.type in TYPES?e.type:'evento', tag=editing?'button':'div';
+  const scored=t==='jogo'&&has(e.gp)&&has(e.gc);
+  const r=scored?(+e.gp>+e.gc?['v','V']:+e.gp<+e.gc?['d','D']:['e','E']):null;
+  const meta=[t==='jogo'?mandoTxt(e.mando):'',e.place,e.k==='soc'?e.text:e.notes].filter(Boolean).map(esc).join(' · ');
+  return `<${tag} class="item" data-t="${t}"${editing?` type="button" data-edit="${e.k}:${e.id}"`:''}><div class="when"><b>${fmt(e.date,{day:'2-digit'})}</b><span>${fmt(e.date,{month:'short'})}</span></div><div class="what"><span class="chip">${TYPES[t].l}${e.time?' · '+esc(e.time):''}</span><strong>${esc(titleOf(e))}${scored?`<em class="sc">${esc(e.gp)} × ${esc(e.gc)}</em><em class="res ${r[0]}">${r[1]}</em>`:''}</strong>${meta?`<small>${meta}</small>`:''}</div></${tag}>`;
+}
+function renderTeam(){
+  $('#tName').textContent=S.team.name||'Rayo Proletário FC'; $('#fName').textContent=S.team.name;
+  $('#tSub').textContent=[S.team.tag,S.team.founded&&'desde '+S.team.founded].filter(Boolean).join(' · ');
+  document.title=S.team.name;
+  const ig=String(S.team.insta||'').replace(/^@|.*instagram\.com\//,'').replace(/[/?#].*$/,''); $('#fInsta').hidden=!ig; if(ig)$('#fInsta').href='https://instagram.com/'+encodeURIComponent(ig);
+}
+function renderNext(){
+  const t=today(), g=S.events.filter(e=>e.type==='jogo'&&e.date>=t).sort(by)[0];
+  if(!g){$('#nextBox').innerHTML=`<div class="nx-date"><b>—</b></div><div class="nx-info"><p class="lbl">Próximo jogo</p><h2 class="d">Nenhum jogo marcado</h2><button class="btn" type="button" data-view="marcar">Ver datas livres</button></div>`;return}
+  const dd=Math.round((pd(g.date)-pd(t))/864e5);
+  $('#nextBox').innerHTML=`<div class="nx-date"><b>${fmt(g.date,{day:'2-digit'})}</b><span>${fmt(g.date,{month:'long'})}</span><span>${fmt(g.date,{weekday:'long'})}</span></div><div class="nx-info"><p class="lbl">Próximo jogo · ${dd===0?'é hoje!':dd===1?'é amanhã':'faltam '+dd+' dias'}</p><h2 class="d">${esc(S.team.name)} <span>×</span> ${esc(g.opp||'A definir')}</h2><p>${[g.time&&'às '+g.time,mandoTxt(g.mando).toLowerCase(),g.place].filter(Boolean).map(esc).join(' · ')}</p>${g.notes?`<p class="muted">${esc(g.notes)}</p>`:''}<div class="nx-acts"><button class="btn" type="button" data-ics="${esc(g.id)}">Salvar na minha agenda</button><button class="btn ghost" type="button" data-share="${esc(g.id)}">Compartilhar</button></div></div>`;
+}
+const gameTxt=g=>`${S.team.name} × ${g.opp||'a definir'} — ${fmt(g.date,{weekday:'long',day:'2-digit',month:'2-digit'})}${g.time?' às '+g.time:''}${g.place?' · '+g.place:''}`;
+function saveIcs(g){
+  const d=g.date.replace(/-/g,''), t=(g.time||'').replace(':','');
+  const txt=s=>String(s||'').replace(/([,;\\])/g,'\\$1').replace(/\n/g,'\\n');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rayo Proletario FC//Agenda//PT','BEGIN:VEVENT','UID:'+g.id+'-'+d+'@rayoproletariofc','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',
+    t?'DTSTART:'+d+'T'+t+'00':'DTSTART;VALUE=DATE:'+d, t?'DURATION:PT2H':'DURATION:P1D','SUMMARY:'+txt(S.team.name+' × '+(g.opp||'a definir')),g.place?'LOCATION:'+txt(g.place):'',g.notes?'DESCRIPTION:'+txt(g.notes):'','END:VEVENT','END:VCALENDAR'].filter(Boolean);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download='jogo-rayo-'+g.date+'.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+async function shareGame(g){
+  const url=location.origin+location.pathname, text=gameTxt(g);
+  if(navigator.share){try{await navigator.share({title:S.team.name,text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank','noopener');
+}
+async function copyText(s,ok){try{await navigator.clipboard.writeText(s);toast(ok)}catch(_){prompt('Copie o link:',s)}}
+function renderCal(){
+  const{y,m}=cur, first=new Date(y,m,1).getDay(), n=new Date(y,m+1,0).getDate(), t=today(), map={};
+  $('#mLabel').textContent=MES[m]+' '+y;
+  items().forEach(e=>(map[e.date]??=[]).push(e));
+  let h='<span class="day blank"></span>'.repeat(first);
+  for(let d=1;d<=n;d++){
+    const k=`${y}-${p2(m+1)}-${p2(d)}`, es=map[k]||[];
+    h+=`<button type="button" class="day${k===t?' today':''}${k===sel?' sel':''}${es.some(e=>e.type==='livre'&&k>=t)?' free':''}" data-day="${k}" aria-label="${d} de ${MES[m]}${es.length?': '+es.map(e=>TYPES[e.type]?.l).join(', '):''}"><span class="n">${d}</span><span class="marks">${es.map(e=>`<i class="${TYPES[e.type]?.c||'t-evento'}"><span>${esc(e.type==='jogo'?'× '+(e.opp||'jogo'):TYPES[e.type]?.l)}</span></i>`).join('')}</span></button>`;
+  }
+  $('#days').innerHTML=h;
+}
+function renderDay(){
+  const es=items().filter(e=>e.date===sel);
+  $('#dayPanel').innerHTML=`<h3>${fmt(sel,{weekday:'long',day:'numeric',month:'long'})}</h3>${es.length?es.map(itemHTML).join(''):'<p class="muted">Nada marcado neste dia.</p>'}${es.some(e=>e.type==='livre')&&sel>=today()&&!editing?`<button class="btn" type="button" data-want="${sel}">Marcar jogo nesse dia</button>`:''}${editing?`<button class="btn ghost" type="button" data-add="ev:${sel}">+ Adicionar neste dia</button>`:''}`;
+}
+let resYear=null, artYear=null;
+const yearsOf=list=>[...new Set(list.map(d=>d.slice(0,4)))].sort().reverse();
+function chips(el,years,cur,attr){el.innerHTML=['todos',...years].map(y=>`<button type="button" ${attr}="${y}" aria-pressed="${cur===y}">${y==='todos'?'Todos':y}</button>`).join('')}
+function renderLists(){
+  const t=today();
+  const up=items().filter(e=>e.date>=t).slice(0,8);
+  $('#upList').innerHTML=up.length?up.map(itemHTML).join(''):'<p class="muted">Nada agendado ainda.</p>';
+  const allPast=S.events.filter(e=>e.type==='jogo'&&e.date<t), ys=yearsOf(allPast.filter(g=>has(g.gp)&&has(g.gc)).map(e=>e.date));
+  if(resYear===null||(resYear!=='todos'&&!ys.includes(resYear)))resYear=ys[0]||'todos';
+  chips($('#resYears'),ys,resYear,'data-ry');
+  const past=allPast.filter(e=>resYear==='todos'||e.date.startsWith(resYear)).sort(by).reverse(), sc=past.filter(g=>has(g.gp)&&has(g.gc));
+  let v=0,e=0,d=0,gp=0,gc=0; sc.forEach(g=>{const a=+g.gp,b=+g.gc;gp+=a;gc+=b;a>b?v++:a<b?d++:e++});
+  $('#record').innerHTML=[['Jogos',sc.length],['Vitórias',v],['Empates',e],['Derrotas',d],['Gols pró',gp],['Gols contra',gc]].map(([l,x])=>`<div><b>${x}</b><span>${l}</span></div>`).join('');
+  const res=g=>+g.gp>+g.gc?['v','V','Vitória']:+g.gp<+g.gc?['d','D','Derrota']:['e','E','Empate'];
+  $('#kpis').innerHTML=sc.length?`<span class="aprov"><b>${Math.round((3*v+e)/(3*sc.length)*100)}%</b><span>de aproveitamento</span></span><span class="form5">Últimos ${Math.min(5,sc.length)}: ${sc.slice(0,5).map(g=>{const r=res(g);return `<em class="res ${r[0]}" title="${r[2]} · ${esc(g.gp)} × ${esc(g.gc)} contra ${esc(g.opp)}">${r[1]}</em>`}).join('')}</span>`:'';
+  const vis=sc.slice(0,resShow);
+  $('#lastGames').innerHTML=sc.length?`<h3 class="d">Jogos ${resYear==='todos'?'de todas as temporadas':'de '+resYear}</h3>${vis.map(itemHTML).join('')}${sc.length>resShow?`<button class="btn ghost more" type="button" id="resMore">Ver mais jogos (${sc.length-resShow})</button>`:''}`:'<p class="muted">Nenhum resultado lançado nesse período.</p>';
+}
+let resShow=6;
+let freeMonth='';
+const frees=()=>S.events.filter(e=>e.type==='livre'&&e.date>=today()).sort(by);
+function renderMarcar(){
+  const fr=frees();
+  if(want&&!fr.some(e=>e.date===want))want='';
+  if(!want&&fr.length)want=fr[0].date;
+  const months=[...new Set(fr.map(e=>e.date.slice(0,7)))];
+  if(!months.includes(freeMonth))freeMonth=(want||months[0]||'').slice(0,7);
+  $('#freeMonths').innerHTML=months.length>1?months.map(m=>{const n=fr.filter(e=>e.date.startsWith(m)).length;return `<button type="button" data-fm="${m}" aria-pressed="${m===freeMonth}">${MES[+m.slice(5)-1].slice(0,3)}${m.slice(0,4)!==String(new Date().getFullYear())?'/'+m.slice(2,4):''} · ${n}</button>`}).join(''):'';
+  $('#freeList').innerHTML=fr.length?fr.filter(e=>e.date.startsWith(freeMonth)).map(e=>`<button type="button" class="free-card${want===e.date?' on':''}" data-want="${e.date}" aria-pressed="${want===e.date}" aria-label="${fmt(e.date,{weekday:'long',day:'numeric',month:'long'})}${e.time?', a partir das '+e.time:''}"><b>${fmt(e.date,{day:'2-digit'})}</b><span>${fmt(e.date,{weekday:'short'})} · ${fmt(e.date,{month:'short'})}</span>${e.time?`<small>${esc(e.time)}</small>`:''}</button>`).join(''):'<p class="muted">Sem datas livres no momento. Volte em breve ou fale com o Rayo.</p>';
+  const f=fr.find(e=>e.date===want);
+  $('#fDate').value=want;
+  $('#picked').innerHTML=f?`<b>${fmt(f.date,{day:'2-digit'})}</b><span>${fmt(f.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}<small>${esc([f.time&&'a partir das '+f.time,f.title].filter(Boolean).join(' · '))}</small></span><a href="#marcar" data-pick>Trocar data</a>`:'';
+  $('#reqForm').hidden=!fr.length;
+  const w=String(S.team.whats||'').replace(/\D/g,'');
+  $('#waNote').innerHTML=w.length>=10?`Dúvidas antes de marcar? <a href="https://wa.me/${w.length>=12?w:'55'+w}" target="_blank" rel="noopener">Fale com o Rayo no WhatsApp</a>.`:'';
+  syncTime();
+}
+function syncTime(){const f=frees().find(e=>e.date===want);if(f&&f.time)$('#fTime').value=f.time}
+function renderHist(){
+  const tag=editing?'button':'div';
+  $('#hist').innerHTML=S.history.length?S.history.map(h=>`<li><${tag} class="tli"${editing?` type="button" data-edit="hist:${h.id}"`:''}><span class="yr">${esc(h.year)}</span><div><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div></${tag}></li>`).join(''):'<p class="muted">Conte aqui como o Rayo nasceu.</p>';
+}
+function renderSocial(){
+  const t=today(), tag=editing?'button':'div', c=s=>`<${tag} class="card${s.date<t?' done':''}"${editing?` type="button" data-edit="soc:${s.id}"`:''}><span class="dt">${fmt(s.date,{day:'2-digit',month:'long',year:'numeric'})}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></${tag}>`;
+  const L=[...S.social].sort(by), nx=L.filter(s=>s.date>=t), dn=L.filter(s=>s.date<t).reverse();
+  $('#socNext').innerHTML=nx.length?nx.map(c).join(''):'<p class="muted">Nenhuma ação marcada por enquanto.</p>';
+  $('#socDone').innerHTML=dn.length?dn.map(c).join(''):'<p class="muted">Ainda nada por aqui.</p>';
+}
+function renderInfo(){
+  const T=S.team, tag=editing?'button':'div';
+  const team=`<${tag} class="card team"${editing?` type="button" data-edit="team:"`:''}><h3 class="d" style="font-size:28px">${esc(T.name)}</h3><dl>${[['Fundado em',T.founded],['Campo / sede',T.campo],['Cores',T.cores],['WhatsApp',T.whats],['Instagram',T.insta]].filter(x=>x[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></${tag}>`;
+  $('#infoCards').innerHTML=team+S.info.map(i=>`<${tag} class="card"${editing?` type="button" data-edit="info:${i.id}"`:''}><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></${tag}>`).join('');
+}
+function top5(idx){
+  const tot={};(S.stats||[]).forEach(s=>{if(artYear==='todos'||s[0].startsWith(artYear))tot[s[1]]=(tot[s[1]]||0)+s[idx]});
+  const arr=Object.entries(tot).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  if(arr.length<=5)return arr;
+  const cut=arr[4][1];return arr.filter((x,i)=>i<5||x[1]===cut);
+}
+function renderArt(){
+  const ys=yearsOf((S.stats||[]).map(s=>s[0]));
+  if(artYear===null||(artYear!=='todos'&&!ys.includes(artYear)))artYear=ys[0]||'todos';
+  chips($('#artYears'),ys,artYear,'data-ay');
+  const list=(arr,unit)=>{if(!arr.length)return '<p class="muted">Sem dados nesse período.</p>';const mx=arr[0][1];return arr.map(([n,v])=>{const pos=arr.findIndex(x=>x[1]===v)+1;return `<li><em class="p${pos}">${pos}</em><b>${esc(n)}</b><span>${v}<small>${unit}${v===1?'':'s'}</small></span><div class="bar"><i style="width:${Math.round(v/mx*100)}%"></i></div></li>`}).join('')};
+  $('#topGols').innerHTML=list(top5(2),'gol');
+  $('#topAss').innerHTML=list(top5(3),'assistência');
+  const jogos=new Set((S.stats||[]).filter(s=>artYear==='todos'||s[0].startsWith(artYear)).map(s=>s[0])).size;
+  $('#artNote').textContent=jogos?`Somando as súmulas de ${jogos} ${jogos===1?'dia de jogo':'dias de jogo'}${artYear==='todos'?'':' em '+artYear}. Empates na 5ª posição aparecem juntos.`:'';
+}
+function renderAll(){if(!S)return;try{localStorage.setItem('rayo_dados',JSON.stringify(S))}catch(_){};renderTeam();renderNext();renderCal();renderDay();renderLists();renderMarcar();renderArt();renderHist();renderSocial();renderInfo()}
+const VIEWS=['agenda','marcar','artilharia','historia','social','info'];
+function show(v,keep){view=VIEWS.includes(v)?v:'agenda';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==view);$$('#tabs [data-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.view===view?'page':'false'));
+  const h=view==='agenda'?location.pathname+location.search:'#'+view; if(('#'+view)!==location.hash&&!(view==='agenda'&&!location.hash))history.pushState(null,'',h);
+  $('#tabs [aria-current=page]')?.scrollIntoView({block:'nearest',inline:'center'});tabsEnd();if(!keep)scrollTo(0,0)}
+function tabsEnd(){const t=$('#tabs');t.classList.toggle('end',t.scrollLeft+t.clientWidth>=t.scrollWidth-4)}
+$('#tabs').addEventListener('scroll',tabsEnd,{passive:true});addEventListener('resize',tabsEnd);
+addEventListener('popstate',()=>show(location.hash.slice(1)));
+const F={
+  ev:[{k:'type',l:'Tipo',t:'select',o:[['jogo','Jogo'],['livre','Data livre (aberta para outros times marcarem)'],['treino','Treino'],['evento','Evento']]},{k:'date',l:'Data',t:'date',req:1},{k:'time',l:'Horário',t:'time'},{k:'opp',l:'Adversário',t:'text',only:'jogo'},{k:'mando',l:'Mando',t:'select',o:[['casa','Em casa'],['fora','Fora de casa'],['','A combinar']],only:'jogo'},{k:'gp',l:'Gols do Rayo',t:'number',only:'jogo',half:1},{k:'gc',l:'Gols do adversário',t:'number',only:'jogo',half:1},{k:'title',l:'Título',t:'text',only:'nj'},{k:'place',l:'Local',t:'text'},{k:'notes',l:'Observações',t:'textarea'}],
+  soc:[{k:'date',l:'Data',t:'date',req:1},{k:'title',l:'Nome da ação',t:'text',req:1},{k:'text',l:'Descrição',t:'textarea'}],
+  hist:[{k:'year',l:'Ano',t:'text',req:1},{k:'title',l:'Título',t:'text',req:1},{k:'text',l:'Texto',t:'textarea'}],
+  info:[{k:'title',l:'Título',t:'text',req:1},{k:'text',l:'Texto',t:'textarea'}],
+  team:[{k:'name',l:'Nome do time',t:'text',req:1},{k:'tag',l:'Frase de apresentação',t:'text'},{k:'founded',l:'Fundado em',t:'text'},{k:'campo',l:'Campo / sede',t:'text'},{k:'cores',l:'Cores',t:'text'},{k:'whats',l:'WhatsApp do time (com DDD)',t:'tel'},{k:'insta',l:'Instagram',t:'text'}]
+};
+const LIST={ev:'events',soc:'social',hist:'history',info:'info'};
+const HEAD={ev:'compromisso',soc:'ação social',hist:'capítulo',info:'card'};
+function openPass(){
+  formCtx={kind:'pass'}; const fm=$('#dlgForm'); fm.dataset.type='';
+  fm.innerHTML=`<h2 class="d">Área do time</h2><p class="muted" style="margin:0 0 12px">Só para quem cuida da agenda do Rayo.</p><label class="fl">Senha<input name="pass" type="password" autocomplete="current-password"></label><p class="err" id="ferr"></p><div class="dacts"><button class="btn" value="save">Entrar</button><button class="btn ghost" value="cancel">Cancelar</button></div>`;
+  $('#dlg').showModal(); fm.querySelector('input').focus();
+}
+function openForm(kind,id,preset){
+  const L=S[LIST[kind]], o=kind==='team'?S.team:id?L.find(x=>x.id===id):{type:'jogo',mando:'casa',date:preset||sel,time:kind==='ev'?'09:00':''};
+  if(!o)return; formCtx={kind,id};
+  const field=f=>{const v=esc(o[f.k]);const inp=f.t==='select'?`<select name="${f.k}">${f.o.map(([a,b])=>`<option value="${a}"${(o[f.k]||'')===a?' selected':''}>${b}</option>`).join('')}</select>`:f.t==='textarea'?`<textarea name="${f.k}">${v}</textarea>`:`<input name="${f.k}" type="${f.t}" value="${v}"${f.t==='number'?' min="0" inputmode="numeric"':''}>`;return `<label class="fl${f.only?' only-'+f.only:''}">${f.l}${inp}</label>`};
+  const fs=F[kind]; let h='';
+  for(let i=0;i<fs.length;i++){if(fs[i].half&&fs[i+1]?.half){h+=`<div class="frow only-jogo">${field(fs[i])}${field(fs[i+1])}</div>`;i++}else h+=field(fs[i])}
+  const fm=$('#dlgForm'); fm.dataset.type=kind==='ev'?o.type:'';
+  fm.innerHTML=`<h2 class="d">${kind==='team'?'Dados do time':(id?'Editar ':'Novo ')+HEAD[kind]}</h2>${h}<p class="err" id="ferr"></p><div class="dacts"><button class="btn" value="save">Salvar</button><button class="btn ghost" value="cancel">Cancelar</button>${id?'<button class="btn ghost del" value="del">Excluir</button>':''}</div>`;
+  const ts=fm.querySelector('[name=type]'); if(ts)ts.onchange=()=>fm.dataset.type=ts.value;
+  $('#dlg').showModal();
+}
+function busy(fm,on){fm.querySelectorAll('button').forEach(b=>b.disabled=on)}
+$('#dlgForm').addEventListener('submit',async ev=>{
+  ev.preventDefault(); const b=ev.submitter, act=b?.value||'save', fm=ev.target, {kind,id}=formCtx;
+  if(act==='cancel'){$('#dlg').close();return}
+  if(kind==='pass'){
+    const p=fm.pass.value; if(!p){$('#ferr').textContent='Digite a senha.';return}
+    busy(fm,true);
+    try{await run('entrar',p);PASS=p;$('#dlg').close();setEditing(true);toast('Área do time liberada')}
+    catch(e){$('#ferr').textContent=msgOf(e)} finally{busy(fm,false)}
+    return;
+  }
+  if(act==='del'){if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='Toque de novo para excluir';return}
+    busy(fm,true);
+    try{S=await run('excluirItem',PASS,kind,id);$('#dlg').close();renderAll();toast('Excluído')}catch(e){$('#ferr').textContent=msgOf(e)}finally{busy(fm,false)}
+    return}
+  const o=Object.fromEntries(new FormData(fm)), miss=F[kind].filter(f=>f.req&&!String(o[f.k]||'').trim());
+  if(miss.length){$('#ferr').textContent='Preencha: '+miss.map(f=>f.l.toLowerCase()).join(', ');return}
+  if(id)o.id=id;
+  busy(fm,true);$('#ferr').textContent='Salvando…';
+  try{S=await run('salvarItem',PASS,kind,o);
+    if(o.date){sel=o.date;const d=pd(o.date);cur={y:d.getFullYear(),m:d.getMonth()}}
+    $('#dlg').close();renderAll();toast('Salvo na agenda do time')}
+  catch(e){$('#ferr').textContent=msgOf(e)} finally{busy(fm,false)}
+});
+let tt; function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+function setEditing(on){editing=on;document.body.classList.toggle('editing',on);$('#editBtn').textContent=on?'Sair da área':'Área do time';$('#admBox').hidden=!on;renderAll();if(on)loadPedidos()}
+async function loadPedidos(){
+  $('#pedList').innerHTML='<p class="muted">Carregando…</p>';
+  try{const ps=await run('pedidos',PASS);
+    $('#pedList').innerHTML=ps.length?ps.map(p=>`<div class="ped"><b>${esc(p.data_jogo)}${p.horario?' às '+esc(p.horario):''} · ${esc(S.team.name)} × ${esc(p.time)}</b><span>${esc(p.responsavel)} · ${esc(p.telefone)} · ${esc(p.local)}</span>${p.obs?`<span>Recado: ${esc(p.obs)}</span>`:''}<span>Marcado em ${esc(p.registrado_em)}</span></div>`).join(''):'<p class="muted">Nenhum time marcou pelo app ainda.</p>'}
+  catch(e){$('#pedList').innerHTML=`<p class="err">${esc(msgOf(e))}</p>`}
+}
+function showDone(j){
+  const w=String(S.team.whats||'').replace(/\D/g,'');
+  $('#doneBox').innerHTML=`<p class="lbl">Confirmado</p><h2 class="d">Jogo marcado!</h2><p class="d vs">${esc(S.team.name)} × ${esc(j.opp)}</p><p><b>${esc(fmt(j.date,{weekday:'long',day:'numeric',month:'long'}))}</b>${j.time?' às '+esc(j.time):''}</p><p>${esc(j.place)}</p><p class="muted">O jogo já está na agenda do Rayo. Tire um print desta tela para guardar.</p><div class="acts"><button class="btn" type="button" id="seeCal">Ver na agenda</button><button class="btn ghost" type="button" id="again">Marcar outra data</button>${w.length>=10?`<a class="btn ghost" href="https://wa.me/${w.length>=12?w:'55'+w}" target="_blank" rel="noopener">Falar com o Rayo</a>`:''}</div>`;
+  $('#askBox').hidden=true;$('#doneBox').hidden=false;scrollTo(0,0);
+  $('#seeCal').onclick=()=>{sel=j.date;const d=pd(j.date);cur={y:d.getFullYear(),m:d.getMonth()};renderCal();renderDay();show('agenda')};
+  $('#again').onclick=()=>{$('#doneBox').hidden=true;$('#askBox').hidden=false;renderMarcar()};
+}
+$('#ask').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=id=>$('#'+id).value.trim();
+  const d={date:v('fDate'),time:v('fTime'),team:v('fTeam'),who:v('fWho'),phone:v('fPhone'),where:v('fWhere'),obs:v('fObs')};
+  const miss=[!d.team&&'nome do seu time',!d.who&&'seu nome',!d.phone&&'telefone',!d.date&&'data'].filter(Boolean);
+  if(miss.length){$('#askErr').textContent='Preencha: '+miss.join(', ')+'.';return}
+  if(d.phone.replace(/\D/g,'').length<10){$('#askErr').textContent='Confira o telefone: coloque o DDD.';return}
+  const btn=$('#askBtn'); btn.disabled=true; btn.textContent='Marcando…'; $('#askErr').textContent='';
+  try{const r=await run('reservar',d);S=r.dados;want='';renderAll();$('#fObs').value='';showDone(r.jogo)}
+  catch(err){$('#askErr').textContent=msgOf(err);try{S=await run('getDados');renderAll()}catch(_){}}
+  finally{btn.disabled=false;btn.textContent='Confirmar jogo'}
+});
+document.addEventListener('click',e=>{
+  const vw=e.target.closest('[data-view]'); if(vw){show(vw.dataset.view);return}
+  const ah=e.target.closest('a[href^="#"]'); if(ah&&VIEWS.includes(ah.getAttribute('href').slice(1))){e.preventDefault();if(ah.hasAttribute('data-pick')){$('#freeMonths').scrollIntoView({block:'center'});return}show(ah.getAttribute('href').slice(1));return}
+  const fm=e.target.closest('[data-fm]'); if(fm){freeMonth=fm.dataset.fm;renderMarcar();return}
+  if(e.target.closest('#resMore')){resShow+=10;renderLists();return}
+  const ic=e.target.closest('[data-ics]'); if(ic){const g=S.events.find(x=>x.id===ic.dataset.ics);if(g)saveIcs(g);return}
+  const sh=e.target.closest('[data-share]'); if(sh){const g=S.events.find(x=>x.id===sh.dataset.share);if(g)shareGame(g);return}
+  if(e.target.closest('#copyLink')){copyText(location.origin+location.pathname+'#marcar','Link copiado. Mande para o outro time!');return}
+  const ry=e.target.closest('[data-ry]'); if(ry){resYear=ry.dataset.ry;resShow=6;renderLists();return}
+  const ay=e.target.closest('[data-ay]'); if(ay){artYear=ay.dataset.ay;renderArt();return}
+  const d=e.target.closest('[data-day]'); if(d){sel=d.dataset.day;renderCal();renderDay();if(innerWidth<860)$('#dayPanel').scrollIntoView({block:'nearest'});return}
+  const w=e.target.closest('[data-want]'); if(w){want=w.dataset.want;freeMonth=want.slice(0,7);$('#doneBox').hidden=true;$('#askBox').hidden=false;renderMarcar();if(view!=='marcar')show('marcar');else if(innerWidth<860)$('#reqForm').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+  const ed=e.target.closest('[data-edit]'); if(ed&&editing){const[k,id]=ed.dataset.edit.split(':');openForm(k,id||null);return}
+  const ad=e.target.closest('[data-add]'); if(ad){const[k,p]=ad.dataset.add.split(':');openForm(k,null,p);return}
+});
+$('#editBtn').onclick=()=>{if(!S)return;if(editing){PASS='';setEditing(false)}else openPass()};
+$('#prev').onclick=()=>{cur.m--;if(cur.m<0){cur.m=11;cur.y--}renderCal()};
+$('#nextM').onclick=()=>{cur.m++;if(cur.m>11){cur.m=0;cur.y++}renderCal()};
+$('#pedRefresh').onclick=loadPedidos;
+$('#ask').addEventListener('input',()=>{$('#askErr').textContent=''});
+show(location.hash.slice(1),true);history.replaceState(null,'',location.hash&&VIEWS.includes(location.hash.slice(1))?location.hash:location.pathname+location.search);
+const start=d=>{S=d;$('#loading').hidden=true;$('#main').hidden=false;renderAll()};
+// 1) mostra na hora os dados da última visita (guardados neste aparelho)
+let salvo=null;try{salvo=JSON.parse(localStorage.getItem('rayo_dados')||'null')}catch(_){}
+if(salvo&&salvo.team)start(salvo);
+// 2) busca os dados atualizados em segundo plano e só redesenha se algo mudou
+run('getDados').then(d=>{
+  if(!S){start(d);return}
+  if(JSON.stringify(d)!==JSON.stringify(S)){S=d;renderAll();if(editing)loadPedidos()}
+}).catch(e=>{
+  if(S){toast('Sem conexão agora: mostrando os dados da última visita');return}
+  $('#loading').innerHTML=`Não foi possível carregar a agenda. ${esc(msgOf(e))}<br><br><button class="btn" type="button" onclick="location.reload()">Tentar de novo</button>`;
+});
+}</script>
+</body>
+</html>
