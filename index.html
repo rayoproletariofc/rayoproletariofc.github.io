@@ -185,6 +185,35 @@ dialog::backdrop{background:#0009}
 .rank li small{display:block;font-size:13px;color:var(--muted);font-weight:500}
 .rank .bar{grid-column:2/4;height:6px;border-radius:3px;background:var(--line);margin-top:-4px}
 .rank .bar i{display:block;height:100%;border-radius:3px;background:var(--red)}
+/* v2: navegação, próximo jogo, resultados, marcar jogo */
+.tabs{scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs.end{-webkit-mask-image:none;mask-image:none}
+.nx-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.nx-acts .btn{min-height:40px;font-size:14px;padding:0 16px}
+.nx-tag{display:inline-block;font-size:13px;font-weight:800;background:var(--ink);color:var(--bg);padding:2px 8px;border-radius:4px;margin-left:6px;vertical-align:2px}
+.kpis{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:0 0 6px}
+.aprov b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;line-height:1;color:var(--red2)}
+.aprov span{font-size:13px;color:var(--muted);margin-left:6px}
+.form5{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--muted)}
+.form5 .res{margin:0;font-size:13px;min-width:24px;text-align:center;padding:3px 0;border-radius:4px}
+.lastg h3{font-size:20px;margin:22px 0 2px}
+.more{margin-top:10px}
+.stepn{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-size:20px;margin-right:8px;vertical-align:4px}
+.copyw{margin:-10px 0 8px}.linkb{background:none;border:0;padding:8px 0;color:var(--red2);font-weight:700;text-decoration:underline;cursor:pointer;font-size:15px;text-align:left}
+.frees{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-bottom:22px}
+.free-card{grid-template-columns:minmax(0,1fr);gap:2px;text-align:center;justify-items:center;padding:10px 6px}
+.free-card b{font-size:40px}
+.free-card span{font-size:14px;text-transform:capitalize}
+.free-card small{font-size:12px}
+.picked{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:var(--paper);border-left:5px solid var(--red);border-radius:8px;padding:12px 14px;margin-bottom:14px}
+.picked b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:36px;line-height:1;color:var(--red2)}
+.picked span{font-weight:700;line-height:1.3}.picked small{display:block;color:var(--muted);font-weight:500}
+.picked>span{flex:1 1 180px}.picked a{margin-left:auto;font-weight:700;color:var(--red2);font-size:14px;white-space:nowrap}
+footer a{color:#fff;font-weight:700}
+.fnav{display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:600px){.top{gap:10px}.name{font-size:26px}.brand small{font-size:12px;line-height:1.3}.top .btn{min-height:38px;padding:0 12px;font-size:13px}.nx-date b{font-size:84px}.nx-info h2{font-size:28px}.frees{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{font-size:32px}}
+@media(max-width:400px){.brand small{display:none}}
 </style>
 </head>
 <body>
@@ -216,18 +245,23 @@ dialog::backdrop{background:#0009}
   </div></div>
   <div class="band" style="padding-top:0"><div class="wrap two">
     <div><div class="sec-h"><h2 class="d">Próximos compromissos</h2><button class="btn edit-only" type="button" data-add="ev:">+ Novo</button></div><div id="upList"></div></div>
-    <div><div class="sec-h"><h2 class="d">Resultados</h2></div><div class="years" id="resYears"></div><div class="rec" id="record"></div></div>
+    <div><div class="sec-h"><h2 class="d">Resultados</h2></div><div class="years" id="resYears"></div><div class="rec" id="record"></div><div class="kpis" id="kpis"></div><div class="lastg" id="lastGames"></div></div>
   </div></div>
 </section>
 <section id="v-marcar" hidden><div class="band"><div class="wrap">
   <div id="askBox">
     <h1 class="d hero">Bora marcar um jogo com o Rayo?</h1>
     <p class="lead">Escolha uma das datas livres, preencha os dados do seu time e confirme. O jogo já entra na nossa agenda na hora.</p>
+    <p class="copyw"><button class="linkb" type="button" id="copyLink">Copiar o link desta página para mandar a outro time</button></p>
+    <h2 class="sub d"><span class="stepn">1</span>Escolha a data</h2>
+    <div class="years" id="freeMonths"></div>
     <div class="frees" id="freeList"></div>
     <div class="req" id="reqForm">
       <form id="ask" autocomplete="on" novalidate>
+        <h2 class="sub d" style="margin-top:0"><span class="stepn">2</span>Dados do seu time</h2>
+        <div class="picked" id="picked" aria-live="polite"></div><input type="hidden" id="fDate">
         <div class="frow"><label class="fl">Nome do seu time<input id="fTeam" maxlength="60" placeholder="Ex.: Unidos da Várzea"></label><label class="fl">Seu nome<input id="fWho" maxlength="60" autocomplete="name" placeholder="Responsável pelo time"></label></div>
-        <div class="frow"><label class="fl">WhatsApp / telefone<input id="fPhone" type="tel" maxlength="30" autocomplete="tel" placeholder="(11) 99999-9999"></label><label class="fl">Data<select id="fDate"></select></label></div>
+        <label class="fl">WhatsApp / telefone<input id="fPhone" type="tel" maxlength="30" autocomplete="tel" inputmode="tel" placeholder="(11) 99999-9999"></label>
         <div class="frow"><label class="fl">Horário<input id="fTime" type="time" value="09:00"></label><label class="fl">Onde jogar<select id="fWhere"><option>No campo do Rayo</option><option>No nosso campo</option><option>A combinar</option></select></label></div>
         <label class="fl">Recado para o Rayo (opcional)<textarea id="fObs" maxlength="300" placeholder="Categoria, quadro, aluguel do campo, arbitragem…"></textarea></label>
         <p class="err" id="askErr" role="alert"></p>
@@ -264,7 +298,7 @@ dialog::backdrop{background:#0009}
   <div class="cards" id="infoCards"></div>
 </div></div></section>
 </main>
-<footer><span class="fbrand"><svg class="logo-foot" viewBox="28 29 94 104" role="img" aria-label=""><path d="M32 33H118V86L75 129L32 86Z" fill="#000"/><path d="M39 39H72L64 73H85L74 121L39 86Z" fill="#ff0000"/></svg><span id="fName">Rayo Proletário FC</span></span><span>Agenda, história e ações do time</span></footer>
+<footer><span class="fbrand"><svg class="logo-foot" viewBox="28 29 94 104" role="img" aria-label=""><path d="M32 33H118V86L75 129L32 86Z" fill="#000"/><path d="M39 39H72L64 73H85L74 121L39 86Z" fill="#ff0000"/></svg><span id="fName">Rayo Proletário FC</span></span><span class="fnav"><a href="#marcar">Marcar jogo com o Rayo</a><a id="fInsta" href="https://instagram.com/rayoproletariofc" target="_blank" rel="noopener">Instagram</a></span></footer>
 </div>
 <dialog id="dlg"><form id="dlgForm" novalidate></form></dialog>
 <div id="toast" role="status"></div>
@@ -309,13 +343,28 @@ function renderTeam(){
   $('#tName').textContent=S.team.name||'Rayo Proletário FC'; $('#fName').textContent=S.team.name;
   $('#tSub').textContent=[S.team.tag,S.team.founded&&'desde '+S.team.founded].filter(Boolean).join(' · ');
   document.title=S.team.name;
+  const ig=String(S.team.insta||'').replace(/^@|.*instagram\.com\//,'').replace(/[/?#].*$/,''); $('#fInsta').hidden=!ig; if(ig)$('#fInsta').href='https://instagram.com/'+encodeURIComponent(ig);
 }
 function renderNext(){
   const t=today(), g=S.events.filter(e=>e.type==='jogo'&&e.date>=t).sort(by)[0];
   if(!g){$('#nextBox').innerHTML=`<div class="nx-date"><b>—</b></div><div class="nx-info"><p class="lbl">Próximo jogo</p><h2 class="d">Nenhum jogo marcado</h2><button class="btn" type="button" data-view="marcar">Ver datas livres</button></div>`;return}
   const dd=Math.round((pd(g.date)-pd(t))/864e5);
-  $('#nextBox').innerHTML=`<div class="nx-date"><b>${fmt(g.date,{day:'2-digit'})}</b><span>${fmt(g.date,{month:'long'})}</span><span>${fmt(g.date,{weekday:'long'})}</span></div><div class="nx-info"><p class="lbl">Próximo jogo · ${dd===0?'é hoje!':dd===1?'é amanhã':'faltam '+dd+' dias'}</p><h2 class="d">${esc(S.team.name)} <span>×</span> ${esc(g.opp||'A definir')}</h2><p>${[g.time&&'às '+g.time,mandoTxt(g.mando).toLowerCase(),g.place].filter(Boolean).map(esc).join(' · ')}</p>${g.notes?`<p class="muted">${esc(g.notes)}</p>`:''}</div>`;
+  $('#nextBox').innerHTML=`<div class="nx-date"><b>${fmt(g.date,{day:'2-digit'})}</b><span>${fmt(g.date,{month:'long'})}</span><span>${fmt(g.date,{weekday:'long'})}</span></div><div class="nx-info"><p class="lbl">Próximo jogo · ${dd===0?'é hoje!':dd===1?'é amanhã':'faltam '+dd+' dias'}</p><h2 class="d">${esc(S.team.name)} <span>×</span> ${esc(g.opp||'A definir')}</h2><p>${[g.time&&'às '+g.time,mandoTxt(g.mando).toLowerCase(),g.place].filter(Boolean).map(esc).join(' · ')}</p>${g.notes?`<p class="muted">${esc(g.notes)}</p>`:''}<div class="nx-acts"><button class="btn" type="button" data-ics="${esc(g.id)}">Salvar na minha agenda</button><button class="btn ghost" type="button" data-share="${esc(g.id)}">Compartilhar</button></div></div>`;
 }
+const gameTxt=g=>`${S.team.name} × ${g.opp||'a definir'} — ${fmt(g.date,{weekday:'long',day:'2-digit',month:'2-digit'})}${g.time?' às '+g.time:''}${g.place?' · '+g.place:''}`;
+function saveIcs(g){
+  const d=g.date.replace(/-/g,''), t=(g.time||'').replace(':','');
+  const txt=s=>String(s||'').replace(/([,;\\])/g,'\\$1').replace(/\n/g,'\\n');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rayo Proletario FC//Agenda//PT','BEGIN:VEVENT','UID:'+g.id+'-'+d+'@rayoproletariofc','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',
+    t?'DTSTART:'+d+'T'+t+'00':'DTSTART;VALUE=DATE:'+d, t?'DURATION:PT2H':'DURATION:P1D','SUMMARY:'+txt(S.team.name+' × '+(g.opp||'a definir')),g.place?'LOCATION:'+txt(g.place):'',g.notes?'DESCRIPTION:'+txt(g.notes):'','END:VEVENT','END:VCALENDAR'].filter(Boolean);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download='jogo-rayo-'+g.date+'.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+async function shareGame(g){
+  const url=location.origin+location.pathname, text=gameTxt(g);
+  if(navigator.share){try{await navigator.share({title:S.team.name,text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank','noopener');
+}
+async function copyText(s,ok){try{await navigator.clipboard.writeText(s);toast(ok)}catch(_){prompt('Copie o link:',s)}}
 function renderCal(){
   const{y,m}=cur, first=new Date(y,m,1).getDay(), n=new Date(y,m+1,0).getDate(), t=today(), map={};
   $('#mLabel').textContent=MES[m]+' '+y;
@@ -344,14 +393,25 @@ function renderLists(){
   const past=allPast.filter(e=>resYear==='todos'||e.date.startsWith(resYear)).sort(by).reverse(), sc=past.filter(g=>has(g.gp)&&has(g.gc));
   let v=0,e=0,d=0,gp=0,gc=0; sc.forEach(g=>{const a=+g.gp,b=+g.gc;gp+=a;gc+=b;a>b?v++:a<b?d++:e++});
   $('#record').innerHTML=[['Jogos',sc.length],['Vitórias',v],['Empates',e],['Derrotas',d],['Gols pró',gp],['Gols contra',gc]].map(([l,x])=>`<div><b>${x}</b><span>${l}</span></div>`).join('');
+  const res=g=>+g.gp>+g.gc?['v','V','Vitória']:+g.gp<+g.gc?['d','D','Derrota']:['e','E','Empate'];
+  $('#kpis').innerHTML=sc.length?`<span class="aprov"><b>${Math.round((3*v+e)/(3*sc.length)*100)}%</b><span>de aproveitamento</span></span><span class="form5">Últimos ${Math.min(5,sc.length)}: ${sc.slice(0,5).map(g=>{const r=res(g);return `<em class="res ${r[0]}" title="${r[2]} · ${esc(g.gp)} × ${esc(g.gc)} contra ${esc(g.opp)}">${r[1]}</em>`}).join('')}</span>`:'';
+  const vis=sc.slice(0,resShow);
+  $('#lastGames').innerHTML=sc.length?`<h3 class="d">Jogos ${resYear==='todos'?'de todas as temporadas':'de '+resYear}</h3>${vis.map(itemHTML).join('')}${sc.length>resShow?`<button class="btn ghost more" type="button" id="resMore">Ver mais jogos (${sc.length-resShow})</button>`:''}`:'<p class="muted">Nenhum resultado lançado nesse período.</p>';
 }
+let resShow=6;
+let freeMonth='';
 const frees=()=>S.events.filter(e=>e.type==='livre'&&e.date>=today()).sort(by);
 function renderMarcar(){
   const fr=frees();
   if(want&&!fr.some(e=>e.date===want))want='';
   if(!want&&fr.length)want=fr[0].date;
-  $('#freeList').innerHTML=fr.length?fr.map(e=>`<button type="button" class="free-card${want===e.date?' on':''}" data-want="${e.date}" aria-pressed="${want===e.date}"><b>${fmt(e.date,{day:'2-digit'})}</b><span>${fmt(e.date,{weekday:'long'})}<br>${fmt(e.date,{month:'long'})}</span>${e.time||e.title?`<small>${esc([e.time&&'a partir das '+e.time,e.title].filter(Boolean).join(' · '))}</small>`:''}</button>`).join(''):'<p class="muted">Sem datas livres no momento. Volte em breve ou fale com o Rayo.</p>';
-  $('#fDate').innerHTML=fr.map(e=>`<option value="${e.date}"${want===e.date?' selected':''}>${fmt(e.date,{weekday:'short',day:'2-digit',month:'2-digit'})}</option>`).join('');
+  const months=[...new Set(fr.map(e=>e.date.slice(0,7)))];
+  if(!months.includes(freeMonth))freeMonth=(want||months[0]||'').slice(0,7);
+  $('#freeMonths').innerHTML=months.length>1?months.map(m=>{const n=fr.filter(e=>e.date.startsWith(m)).length;return `<button type="button" data-fm="${m}" aria-pressed="${m===freeMonth}">${MES[+m.slice(5)-1].slice(0,3)}${m.slice(0,4)!==String(new Date().getFullYear())?'/'+m.slice(2,4):''} · ${n}</button>`}).join(''):'';
+  $('#freeList').innerHTML=fr.length?fr.filter(e=>e.date.startsWith(freeMonth)).map(e=>`<button type="button" class="free-card${want===e.date?' on':''}" data-want="${e.date}" aria-pressed="${want===e.date}" aria-label="${fmt(e.date,{weekday:'long',day:'numeric',month:'long'})}${e.time?', a partir das '+e.time:''}"><b>${fmt(e.date,{day:'2-digit'})}</b><span>${fmt(e.date,{weekday:'short'})} · ${fmt(e.date,{month:'short'})}</span>${e.time?`<small>${esc(e.time)}</small>`:''}</button>`).join(''):'<p class="muted">Sem datas livres no momento. Volte em breve ou fale com o Rayo.</p>';
+  const f=fr.find(e=>e.date===want);
+  $('#fDate').value=want;
+  $('#picked').innerHTML=f?`<b>${fmt(f.date,{day:'2-digit'})}</b><span>${fmt(f.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}<small>${esc([f.time&&'a partir das '+f.time,f.title].filter(Boolean).join(' · '))}</small></span><a href="#marcar" data-pick>Trocar data</a>`:'';
   $('#reqForm').hidden=!fr.length;
   const w=String(S.team.whats||'').replace(/\D/g,'');
   $('#waNote').innerHTML=w.length>=10?`Dúvidas antes de marcar? <a href="https://wa.me/${w.length>=12?w:'55'+w}" target="_blank" rel="noopener">Fale com o Rayo no WhatsApp</a>.`:'';
@@ -391,7 +451,12 @@ function renderArt(){
 }
 function renderAll(){if(!S)return;try{localStorage.setItem('rayo_dados',JSON.stringify(S))}catch(_){};renderTeam();renderNext();renderCal();renderDay();renderLists();renderMarcar();renderArt();renderHist();renderSocial();renderInfo()}
 const VIEWS=['agenda','marcar','artilharia','historia','social','info'];
-function show(v){view=VIEWS.includes(v)?v:'agenda';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==view);$$('#tabs [data-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.view===view?'page':'false'));scrollTo(0,0)}
+function show(v,keep){view=VIEWS.includes(v)?v:'agenda';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==view);$$('#tabs [data-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.view===view?'page':'false'));
+  const h=view==='agenda'?location.pathname+location.search:'#'+view; if(('#'+view)!==location.hash&&!(view==='agenda'&&!location.hash))history.pushState(null,'',h);
+  $('#tabs [aria-current=page]')?.scrollIntoView({block:'nearest',inline:'center'});tabsEnd();if(!keep)scrollTo(0,0)}
+function tabsEnd(){const t=$('#tabs');t.classList.toggle('end',t.scrollLeft+t.clientWidth>=t.scrollWidth-4)}
+$('#tabs').addEventListener('scroll',tabsEnd,{passive:true});addEventListener('resize',tabsEnd);
+addEventListener('popstate',()=>show(location.hash.slice(1)));
 const F={
   ev:[{k:'type',l:'Tipo',t:'select',o:[['jogo','Jogo'],['livre','Data livre (aberta para outros times marcarem)'],['treino','Treino'],['evento','Evento']]},{k:'date',l:'Data',t:'date',req:1},{k:'time',l:'Horário',t:'time'},{k:'opp',l:'Adversário',t:'text',only:'jogo'},{k:'mando',l:'Mando',t:'select',o:[['casa','Em casa'],['fora','Fora de casa'],['','A combinar']],only:'jogo'},{k:'gp',l:'Gols do Rayo',t:'number',only:'jogo',half:1},{k:'gc',l:'Gols do adversário',t:'number',only:'jogo',half:1},{k:'title',l:'Título',t:'text',only:'nj'},{k:'place',l:'Local',t:'text'},{k:'notes',l:'Observações',t:'textarea'}],
   soc:[{k:'date',l:'Data',t:'date',req:1},{k:'title',l:'Nome da ação',t:'text',req:1},{k:'text',l:'Descrição',t:'textarea'}],
@@ -470,20 +535,25 @@ $('#ask').addEventListener('submit',async e=>{
 });
 document.addEventListener('click',e=>{
   const vw=e.target.closest('[data-view]'); if(vw){show(vw.dataset.view);return}
-  const ry=e.target.closest('[data-ry]'); if(ry){resYear=ry.dataset.ry;renderLists();return}
+  const ah=e.target.closest('a[href^="#"]'); if(ah&&VIEWS.includes(ah.getAttribute('href').slice(1))){e.preventDefault();if(ah.hasAttribute('data-pick')){$('#freeMonths').scrollIntoView({block:'center'});return}show(ah.getAttribute('href').slice(1));return}
+  const fm=e.target.closest('[data-fm]'); if(fm){freeMonth=fm.dataset.fm;renderMarcar();return}
+  if(e.target.closest('#resMore')){resShow+=10;renderLists();return}
+  const ic=e.target.closest('[data-ics]'); if(ic){const g=S.events.find(x=>x.id===ic.dataset.ics);if(g)saveIcs(g);return}
+  const sh=e.target.closest('[data-share]'); if(sh){const g=S.events.find(x=>x.id===sh.dataset.share);if(g)shareGame(g);return}
+  if(e.target.closest('#copyLink')){copyText(location.origin+location.pathname+'#marcar','Link copiado. Mande para o outro time!');return}
+  const ry=e.target.closest('[data-ry]'); if(ry){resYear=ry.dataset.ry;resShow=6;renderLists();return}
   const ay=e.target.closest('[data-ay]'); if(ay){artYear=ay.dataset.ay;renderArt();return}
   const d=e.target.closest('[data-day]'); if(d){sel=d.dataset.day;renderCal();renderDay();if(innerWidth<860)$('#dayPanel').scrollIntoView({block:'nearest'});return}
-  const w=e.target.closest('[data-want]'); if(w){want=w.dataset.want;$('#doneBox').hidden=true;$('#askBox').hidden=false;renderMarcar();if(view!=='marcar')show('marcar');else $('#reqForm').scrollIntoView({block:'start'});return}
+  const w=e.target.closest('[data-want]'); if(w){want=w.dataset.want;freeMonth=want.slice(0,7);$('#doneBox').hidden=true;$('#askBox').hidden=false;renderMarcar();if(view!=='marcar')show('marcar');else if(innerWidth<860)$('#reqForm').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
   const ed=e.target.closest('[data-edit]'); if(ed&&editing){const[k,id]=ed.dataset.edit.split(':');openForm(k,id||null);return}
   const ad=e.target.closest('[data-add]'); if(ad){const[k,p]=ad.dataset.add.split(':');openForm(k,null,p);return}
 });
 $('#editBtn').onclick=()=>{if(!S)return;if(editing){PASS='';setEditing(false)}else openPass()};
 $('#prev').onclick=()=>{cur.m--;if(cur.m<0){cur.m=11;cur.y--}renderCal()};
 $('#nextM').onclick=()=>{cur.m++;if(cur.m>11){cur.m=0;cur.y++}renderCal()};
-$('#fDate').addEventListener('change',()=>{want=$('#fDate').value;$$('.free-card').forEach(c=>{const on=c.dataset.want===want;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)});syncTime()});
 $('#pedRefresh').onclick=loadPedidos;
 $('#ask').addEventListener('input',()=>{$('#askErr').textContent=''});
-show('agenda');
+show(location.hash.slice(1),true);history.replaceState(null,'',location.hash&&VIEWS.includes(location.hash.slice(1))?location.hash:location.pathname+location.search);
 const start=d=>{S=d;$('#loading').hidden=true;$('#main').hidden=false;renderAll()};
 // 1) mostra na hora os dados da última visita (guardados neste aparelho)
 let salvo=null;try{salvo=JSON.parse(localStorage.getItem('rayo_dados')||'null')}catch(_){}
