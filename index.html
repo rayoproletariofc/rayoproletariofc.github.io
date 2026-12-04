@@ -552,8 +552,8 @@ function renderInfo(){
   const team=`<${tag} class="card team"${editing?` type="button" data-edit="team:"`:''}><h3 class="d" style="font-size:28px">${esc(T.name)}</h3><dl>${[['Fundado em',T.founded],['Campo / sede',T.campo],['Cores',T.cores],['WhatsApp',T.whats],['Instagram',T.insta]].filter(x=>x[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></${tag}>`;
   $('#infoCards').innerHTML=team+S.info.map(i=>`<${tag} class="card"${editing?` type="button" data-edit="info:${i.id}"`:''}><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></${tag}>`).join('');
 }
-function top5(idx){
-  const tot={};(S.stats||[]).forEach(s=>{if(artYear==='todos'||s[0].startsWith(artYear))tot[s[1]]=(tot[s[1]]||0)+s[idx]});
+const futsalDay=d=>S.events.some(e=>e.type==='jogo'&&e.date===d&&/futsal/i.test((e.place||'')+' '+(e.notes||'')));function top5(idx){
+  const tot={};(S.stats||[]).forEach(s=>{if((artYear==='todos'||s[0].startsWith(artYear))&&!(idx===2&&futsalDay(s[0])))tot[s[1]]=(tot[s[1]]||0)+s[idx]});
   const arr=Object.entries(tot).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
   if(arr.length<=5)return arr;
   const cut=arr[4][1];return arr.filter((x,i)=>i<5||x[1]===cut);
@@ -566,7 +566,7 @@ function renderArt(){
   $('#topGols').innerHTML=list(top5(2),'gol');
   $('#topAss').innerHTML=list(top5(3),'assistência');
   const jogos=new Set((S.stats||[]).filter(s=>artYear==='todos'||s[0].startsWith(artYear)).map(s=>s[0])).size;
-  $('#artNote').textContent=jogos?`Somando as súmulas de ${jogos} ${jogos===1?'dia de jogo':'dias de jogo'}${artYear==='todos'?'':' em '+artYear}. Empates na 5ª posição aparecem juntos.`:'';
+  $('#artNote').textContent=jogos?`Somando as súmulas de ${jogos} ${jogos===1?'dia de jogo':'dias de jogo'}${artYear==='todos'?'':' em '+artYear}. Empates na 5ª posição aparecem juntos. Gols de futsal não entram na artilharia.`:'';
 }
 function renderAll(){if(!S)return;try{localStorage.setItem('rayo_dados',JSON.stringify(S))}catch(_){};renderTeam();renderNext();renderCal();renderDay();renderLists();renderMarcar();renderArt();renderHist();renderSocial();renderInfo()}
 const VIEWS=['agenda','marcar','artilharia','historia','social','info','financas'];
